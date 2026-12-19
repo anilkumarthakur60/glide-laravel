@@ -1,3 +1,10 @@
-build
-composer.lock
-vendor
+/build
+/composer.lock
+/vendor
+/.idea
+/.vscode
+/.phpunit.cache
+/.phpunit.result.cache
+/.phpstan
+/coverage
+.DS_Store
