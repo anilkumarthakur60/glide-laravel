@@ -1,6 +1,6 @@
 {
   "name": "anil/glide-laravel",
-  "description": "Glide adapter for Laravel",
+  "description": "Streamed, cache-friendly HTTP response factory for League Glide, for Laravel and Symfony HttpFoundation.",
   "type": "library",
   "homepage": "https://glide.thephpleague.com",
   "license": "MIT",
@@ -8,11 +8,15 @@
     "glide",
     "laravel",
     "image",
-    "image-manipulation"
+    "image-manipulation",
+    "flysystem",
+    "http-foundation",
+    "response"
   ],
   "support": {
     "issues": "https://github.com/anilkumarthakur60/glide-laravel/issues",
-    "source": "https://github.com/anilkumarthakur60/glide-laravel"
+    "source": "https://github.com/anilkumarthakur60/glide-laravel",
+    "docs": "https://github.com/anilkumarthakur60/glide-laravel#readme"
   },
   "authors": [
     {
@@ -37,6 +41,10 @@
     "phpstan/phpstan": "^2.0",
     "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5"
   },
+  "suggest": {
+    "ext-gd": "Image driver for Glide (use with 'driver' => 'gd')",
+    "ext-imagick": "Image driver for Glide (use with 'driver' => 'imagick')"
+  },
   "scripts": {
     "test": "phpunit --configuration=phpunit.xml.dist",
     "analyse": "phpstan analyse --no-progress --memory-limit=512M",
@@ -45,20 +53,33 @@
       "@test"
     ]
   },
+  "scripts-descriptions": {
+    "test": "Run the PHPUnit test suite.",
+    "analyse": "Run PHPStan static analysis.",
+    "check": "Run static analysis and the test suite."
+  },
   "autoload": {
     "psr-4": {
       "Anil\\GlideLaravel\\": "src/",
       "League\\Glide\\": "legacy/"
     }
   },
-  "minimum-stability": "stable",
-  "config": {
-    "sort-packages": true
-  },
-  "prefer-stable": true,
   "autoload-dev": {
     "psr-4": {
       "Anil\\GlideLaravel\\Tests\\": "tests/"
     }
-  }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "archive": {
+    "exclude": [
+      "/tests",
+      "/.github",
+      "/phpunit.xml.dist",
+      "/phpstan.neon"
+    ]
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }
