@@ -121,5 +121,10 @@ jobs:
         run: |
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*.zip \
-            --title "$GITHUB_REF_NAME" --generate-notes --verify-tag $flags
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release already exists; uploading the package archive."
+            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*.zip \
+              --title "$GITHUB_REF_NAME" --generate-notes --verify-tag $flags
+          fi
