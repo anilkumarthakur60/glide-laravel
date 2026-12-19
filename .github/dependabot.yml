@@ -7,6 +7,9 @@ updates:
       interval: "weekly"
       day: thursday
       time: "12:00"
+    # This is a library: widen the allowed ranges instead of replacing them,
+    # so existing PHP / Symfony / PHPUnit versions stay supported.
+    versioning-strategy: widen
     labels:
       - "dependencies"
     open-pull-requests-limit: 10
