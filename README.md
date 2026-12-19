@@ -45,4 +45,4 @@ Full documentation can be found at [glide.thephpleague.com](https://glide.thephp
 
 ## Continuous integration and releases
 
-Pull requests, branch pushes, and version tags run Composer validation, the PHPUnit suite, static analysis, and a dependency audit across PHP 8.2 to 8.5 with both lowest and latest stable dependencies. Pushing a `v*` tag creates a GitHub release with a Composer package archive after all checks pass. Configure Packagist to monitor this repository to publish new package versions there.
+Pull requests, branch pushes, and version tags run Composer validation, the PHPUnit suite, static analysis, and a dependency audit across PHP 8.2 to 8.6 with both lowest and latest stable dependencies. Pushing a `v*` tag creates a GitHub release with a Composer package archive after all checks pass. Configure Packagist to monitor this repository to publish new package versions there.
